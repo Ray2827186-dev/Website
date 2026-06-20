@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>⚠️ VIRUS AKTIF ⚠️</title>
+    <style>
+        /* ----- Reset & Dasar ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', monospace;
+            padding: 1.5rem;
+            overflow: hidden;
+        }
+
+        /* ----- LAYAR PERTAMA (Hijau/Hacker) ----- */
+        .screen-main {
+            max-width: 720px;
+            width: 100%;
+            background: #111;
+            border: 3px solid #33ff33;
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 0 40px rgba(51, 255, 51, 0.2), inset 0 0 40px rgba(51, 255, 51, 0.05);
+            text-align: center;
+            position: relative;
+            animation: flicker 4s infinite alternate;
+            z-index: 1;
+            transition: opacity 0.3s;
+        }
+        .screen-main.hidden {
+            opacity: 0;
+            pointer-events: none;
+            position: absolute; /* agar tidak memakan ruang */
+        }
+
+        @keyframes flicker {
+            0%   { opacity: 0.95; box-shadow: 0 0 30px rgba(51,255,51,0.1); }
+            50%  { opacity: 1;   box-shadow: 0 0 60px rgba(51,255,51,0.3); }
+            100% { opacity: 0.95; box-shadow: 0 0 30px rgba(51,255,51,0.1); }
+        }
+
+        .virus-icon {
+            font-size: 4.5rem;
+            display: block;
+            margin-bottom: 0.2rem;
+            filter: drop-shadow(0 0 20px #33ff33);
+            animation: pulse 1.2s infinite alternate;
+        }
+        @keyframes pulse {
+            0%   { transform: scale(1); }
+            100% { transform: scale(1.08); }
+        }
+
+        .warning {
+            color: #33ff33;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-shadow: 0 0 15px #33ff33, 0 0 30px #33ff33;
+            margin: 0.5rem 0 1rem;
+            animation: blink 0.8s step-end infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .sub-text {
+            color: #88dd88;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1.8rem;
+            text-shadow: 0 0 8px #33ff33;
+        }
+        .sub-text .highlight {
+            color: #ff4444;
+            font-weight: bold;
+            text-shadow: 0 0 12px #ff4444;
+        }
+
+        .file-list {
+            background: #1a1a1a;
+            border: 1px solid #33ff33;
+            border-radius: 10px;
+            padding: 0.8rem 1.2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+            font-size: 0.9rem;
+            color: #88dd88;
+            max-height: 150px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+        }
+        .file-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .file-list::-webkit-scrollbar-thumb {
+            background: #33ff33;
+            border-radius: 4px;
+        }
+        .file-list div {
+            padding: 0.2rem 0;
+            border-bottom: 1px dashed #2a4a2a;
+            display: flex;
+            justify-content: space-between;
+        }
+        .file-list div:last-child {
+            border-bottom: none;
+        }
+        .file-list .status {
+            color: #ff5555;
+        }
+
+        .btn-remove {
+            display: inline-block;
+            background: #33ff33;
+            color: #0a0a0a;
+            font-size: 1.8rem;
+            font-weight: 700;
+            padding: 1rem 2.8rem;
+            border-radius: 60px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            box-shadow: 0 0 30px rgba(51, 255, 51, 0.4);
+            transition: 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            margin-top: 0.5rem;
+            animation: pulseBtn 1.8s infinite alternate;
+        }
+        @keyframes pulseBtn {
+            0%   { box-shadow: 0 0 20px rgba(51,255,51,0.3); transform: scale(1); }
+            100% { box-shadow: 0 0 60px rgba(51,255,51,0.8); transform: scale(1.03); }
+        }
+        .btn-remove:hover {
+            background: #55ff55;
+            transform: scale(1.06);
+            box-shadow: 0 0 80px rgba(51, 255, 51, 0.9);
+        }
+        .btn-remove:active {
+            transform: scale(0.95);
+        }
+
+        .footer-note {
+            color: #446644;
+            font-size: 0.75rem;
+            margin-top: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        /* ----- LAYAR KEDUA (Merah / Glitch) ----- */
+        .screen-glitch {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #8b0000; /* merah darah */
+            display: none; /* default hidden */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            overflow: hidden;
+            padding: 2rem;
+        }
+        .screen-glitch.active {
+            display: flex;
+        }
+
+        /* Efek glitch: beberapa lapisan teks bergeser */
+        .glitch-text {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #ffcccc;
+            text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000, 0 0 80px #ff0000;
+            text-align: center;
+            letter-spacing: 8px;
+            animation: glitch 0.3s infinite alternate;
+            position: relative;
+            z-index: 2;
+            user-select: none;
+        }
+        @keyframes glitch {
+            0%   { transform: translate(0, 0) skewX(0deg); opacity: 1; }
+            20%  { transform: translate(-5px, 3px) skewX(3deg); opacity: 0.9; }
+            40%  { transform: translate(8px, -4px) skewX(-5deg); opacity: 1; }
+            60%  { transform: translate(-3px, 6px) skewX(2deg); opacity: 0.95; }
+            80%  { transform: translate(6px, -2px) skewX(-3deg); opacity: 1; }
+            100% { transform: translate(-2px, 4px) skewX(1deg); opacity: 0.9; }
+        }
+
+        .glitch-sub {
+            font-size: 2rem;
+            color: #ff6666;
+            text-shadow: 0 0 15px #ff0000;
+            margin-top: 1rem;
+            animation: glitch 0.5s infinite alternate-reverse;
+            z-index: 2;
+            user-select: none;
+        }
+
+        /* Efek garis-garis acak (glitch) dengan pseudo-elements */
+        .screen-glitch::before,
+        .screen-glitch::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            mix-blend-mode: overlay;
+        }
+        .screen-glitch::before {
+            background: repeating-linear-gradient(0deg,
+                    transparent 0px,
+                    transparent 10px,
+                    rgba(255, 0, 0, 0.3) 10px,
+                    rgba(255, 0, 0, 0.3) 12px,
+                    transparent 12px,
+                    transparent 22px);
+            animation: scanlines 0.1s infinite linear;
+        }
+        @keyframes scanlines {
+            0%   { transform: translateY(0); }
+            100% { transform: translateY(100%); }
+        }
+
+        .screen-glitch::after {
+            background: repeating-linear-gradient(90deg,
+                    transparent 0px,
+                    transparent 20px,
+                    rgba(255, 255, 255, 0.05) 20px,
+                    rgba(255, 255, 255, 0.05) 22px,
+                    transparent 22px,
+                    transparent 42px);
+            animation: scanlines-vertical 0.15s infinite linear;
+        }
+        @keyframes scanlines-vertical {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Kotak-kotak glitch acak (div dibuat JS) */
+        .glitch-box {
+            position: absolute;
+            background: rgba(255, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 0, 0.3);
+            z-index: 0;
+            animation: glitchBox 0.4s infinite alternate;
+            pointer-events: none;
+        }
+        @keyframes glitchBox {
+            0%   { opacity: 0.2; transform: scale(1) rotate(0deg); }
+            100% { opacity: 0.8; transform: scale(1.1) rotate(3deg); }
+        }
+
+        /* Tombol di layar kedua (opsional: untuk ke YouTube) */
+        .btn-rick {
+            margin-top: 3rem;
+            padding: 0.8rem 2.5rem;
+            background: #ffcc00;
+            color: #1a0000;
+            font-size: 1.8rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            box-shadow: 0 0 40px rgba(255, 204, 0, 0.5);
+            transition: 0.2s;
+            z-index: 10;
+            animation: pulseBtn 1.5s infinite alternate;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-rick:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 80px rgba(255, 204, 0, 0.8);
+        }
+        .btn-rick:active {
+            transform: scale(0.95);
+        }
+
+        /* Responsif */
+        @media (max-width: 550px) {
+            .screen-main { padding: 1.5rem; }
+            .warning { font-size: 1.6rem; }
+            .sub-text { font-size: 1rem; }
+            .btn-remove { font-size: 1.3rem; padding: 0.8rem 1.8rem; }
+            .virus-icon { font-size: 3.5rem; }
+            .glitch-text { font-size: 2.5rem; }
+            .glitch-sub { font-size: 1.2rem; }
+            .btn-rick { font-size: 1.2rem; padding: 0.6rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== LAYAR PERTAMA ===== -->
+    <div class="screen-main" id="screenMain">
+        <span class="virus-icon">🦠</span>
+        <div class="warning">⚠️ VIRUS TERDETEKSI ⚠️</div>
+        <div class="sub-text">
+            Sistem Anda <span class="highlight">terinfeksi</span>!<br />
+            <span style="font-size:0.9rem;">Segera hapus virus sebelum menyebar ke semua file.</span>
+        </div>
+        <div class="file-list" id="fileList">
+            <div><span>📁 document_penting.docx</span><span class="status">[TERKENA]</span></div>
+            <div><span>📁 foto_liburan.jpg</span><span class="status">[TERKENA]</span></div>
+            <div><span>📁 sistem32.dll</span><span class="status">[TERANCAM]</span></div>
+            <div><span>📁 catatan.txt</span><span class="status">[OK]</span></div>
+            <div><span>📁 rahasia_bank.pdf</span><span class="status">[TERKENA]</span></div>
+        </div>
+        <button class="btn-remove" id="btnRemove">🛡️ Hapus Virus</button>
+        <div class="footer-note">* Klik tombol untuk membersihkan sistem. (Dijamin 100% ampuh)</div>
+    </div>
+
+    <!-- ===== LAYAR KEDUA (MERAH + GLITCH) ===== -->
+    <div class="screen-glitch" id="screenGlitch">
+        <!-- Teks utama -->
+        <div class="glitch-text">⚠️ SISTEM CRASH ⚠️</div>
+        <div class="glitch-sub">VIRUS TELAH MENYEBAR</div>
+
+        <!-- Tombol untuk lanjut ke Rick Roll (muncul setelah efek selesai) -->
+        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn-rick" id="btnRick" style="display:none;">
+            ▶ Lihat Pesan Terakhir
+        </a>
+    </div>
+
+    <script>
+        (() => {
+            "use strict";
+
+            // ----- Elemen -----
+            const screenMain = document.getElementById('screenMain');
+            const screenGlitch = document.getElementById('screenGlitch');
+            const btnRemove = document.getElementById('btnRemove');
+            const btnRick = document.getElementById('btnRick');
+            const fileList = document.getElementById('fileList');
+
+            // ----- Suara (Web Audio) -----
+            let audioCtx = null;
+            let noiseNode = null;
+            let gainNode = null;
+            let oscNode = null;
+            let isSoundPlaying = false;
+
+            function initAudio() {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                return audioCtx;
+            }
+
+            // Membuat white noise
+            function createNoise(ctx, duration) {
+                const bufferSize = ctx.sampleRate * duration;
+                const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * 0.8;
+                }
+                return buffer;
+            }
+
+            function playGlitchSound() {
+                try {
+                    const ctx = initAudio();
+                    if (isSoundPlaying) return;
+
+                    // Noise (white noise) sebagai latar
+                    const noiseBuffer = createNoise(ctx, 2.0); // 2 detik noise
+                    noiseNode = ctx.createBufferSource();
+                    noiseNode.buffer = noiseBuffer;
+                    noiseNode.loop = true;
+
+                    gainNode = ctx.createGain();
+                    gainNode.gain.setValueAtTime(0.8, ctx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.6, ctx.currentTime + 0.5);
+
+                    noiseNode.connect(gainNode);
+                    gainNode.connect(ctx.destination);
+
+                    // Oscillator kedua (nada tinggi tidak stabil)
+                    oscNode = ctx.createOscillator();
+                    oscNode.type = 'sawtooth';
+                    oscNode.frequency.setValueAtTime(200, ctx.currentTime);
+                    oscNode.frequency.linearRampToValueAtTime(800, ctx.currentTime + 0.3);
+                    oscNode.frequency.linearRampToValueAtTime(150, ctx.currentTime + 0.6);
+                    oscNode.frequency.linearRampToValueAtTime(900, ctx.currentTime + 0.9);
+
+                    const oscGain = ctx.createGain();
+                    oscGain.gain.setValueAtTime(0.4, ctx.currentTime);
+                    oscGain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.5);
+
+                    oscNode.connect(oscGain);
+                    oscGain.connect(ctx.destination);
+
+                    noiseNode.start(ctx.currentTime);
+                    oscNode.start(ctx.currentTime);
+
+                    // Hentikan setelah 6 detik (bersamaan dengan efek visual)
+                    setTimeout(() => {
+                        try {
+                            if (noiseNode) { noiseNode.stop(); noiseNode.disconnect(); }
+                            if (oscNode) { oscNode.stop(); oscNode.disconnect(); }
+                            if (gainNode) { gainNode.disconnect(); }
+                            isSoundPlaying = false;
+                        } catch (_) {}
+                    }, 6000);
+
+                    isSoundPlaying = true;
+                } catch (e) {
+                    // Jika suara gagal, abaikan
+                    console.warn('Audio tidak dapat diputar:', e);
+                }
+            }
+
+            // ----- Efek Glitch (kotak acak) -----
+            function createGlitchBoxes() {
+                const container = screenGlitch;
+                // Hapus yang lama
+                container.querySelectorAll('.glitch-box').forEach(el => el.remove());
+
+                for (let i = 0; i < 20; i++) {
+                    const box = document.createElement('div');
+                    box.className = 'glitch-box';
+                    const size = 20 + Math.random() * 100;
+                    const x = Math.random() * 100;
+                    const y = Math.random() * 100;
+                    box.style.width = size + 'px';
+                    box.style.height = size + 'px';
+                    box.style.left = x + '%';
+                    box.style.top = y + '%';
+                    box.style.background = `rgba(${200 + Math.random()*55}, 0, 0, ${0.2 + Math.random()*0.5})`;
+                    box.style.transform = `rotate(${Math.random()*360}deg)`;
+                    box.style.animationDuration = (0.3 + Math.random() * 0.4) + 's';
+                    container.appendChild(box);
+                }
+            }
+
+            // ----- Update daftar file acak (untuk layar pertama) -----
+            const fakeFiles = [
+                { name: '📁 document_penting.docx', status: '[TERKENA]' },
+                { name: '📁 foto_liburan.jpg', status: '[TERKENA]' },
+                { name: '📁 sistem32.dll', status: '[TERANCAM]' },
+                { name: '📁 catatan.txt', status: '[OK]' },
+                { name: '📁 rahasia_bank.pdf', status: '[TERKENA]' },
+                { name: '📁 skripsi_final.doc', status: '[TERKENA]' },
+                { name: '📁 game_save.dat', status: '[OK]' },
+                { name: '📁 password_manager.kdbx', status: '[TERANCAM]' },
+                { name: '📁 wallpaper_4k.png', status: '[OK]' },
+            ];
+
+            function shuffleArray(arr) {
+                for (let i = arr.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                }
+                return arr;
+            }
+
+            function updateFileList() {
+                const shuffled = shuffleArray([...fakeFiles]);
+                const selected = shuffled.slice(0, 5);
+                let html = '';
+                selected.forEach(item => {
+                    const statusClass = item.status === '[OK]' ? 'color:#88dd88;' : 'color:#ff5555;';
+                    html += `<div><span>${item.name}</span><span class="status" style="${statusClass}">${item.status}</span></div>`;
+                });
+                fileList.innerHTML = html;
+            }
+            // Update tiap 3 detik di layar utama
+            setInterval(updateFileList, 3000);
+
+            // ----- Aksi saat tombol "Hapus Virus" diklik -----
+            btnRemove.addEventListener('click', () => {
+                // Sembunyikan layar utama
+                screenMain.classList.add('hidden');
+
+                // Tampilkan layar kedua
+                screenGlitch.classList.add('active');
+
+                // Buat efek glitch (kotak acak)
+                createGlitchBoxes();
+
+                // Mainkan suara mengganggu
+                playGlitchSound();
+
+                // Setelah 6 detik, tampilkan tombol "Lihat Pesan Terakhir" (Rick Roll)
+                setTimeout(() => {
+                    btnRick.style.display = 'inline-block';
+                    // tambahan efek: teks berubah
+                    document.querySelector('.glitch-text').textContent = '📡 PESAN DITERIMA';
+                    document.querySelector('.glitch-sub').textContent = 'Klik tombol di bawah untuk membuka';
+                }, 5500);
+
+                // Hentikan suara setelah 6 detik (sudah di-handle di playGlitchSound)
+            });
+
+            // ----- Inisialisasi -----
+            // Jika pengguna langsung ingin ke Rick Roll tanpa menunggu? Tidak, kita biarkan sesuai alur.
+
+            console.log('Joke Virus + Glitch aktif! 😈');
+        })();
+    </script>
+</body>
+</html>

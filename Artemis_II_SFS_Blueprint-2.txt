@@ -1,0 +1,45 @@
+
+SPACEFLIGHT SIMULATOR - ARTEMIS II BLUEPRINT (CUSTOM BUILD GUIDE)
+
+This is a manual build reference (not an official mod file).
+
+1. OVERVIEW
+- Mission: Artemis II (Lunar flyby, no landing)
+- Stack: SLS Block 1 + ICPS + Orion + LAS
+
+2. CORE STAGE (SLS CORE)
+- Fuel Tank: Large stacked tanks
+- Engines: 4x high-thrust engines
+- Optional: 2 side boosters attachment points
+
+3. SOLID ROCKET BOOSTERS (SRB)
+- 2x large side boosters
+- Multi-segment (approx 5 segments each)
+- High thrust, short burn time
+
+4. INTERIM CRYOGENIC PROPULSION STAGE (ICPS)
+- 1x vacuum engine
+- Medium fuel tank
+- RCS optional
+
+5. ORION CAPSULE
+- Command capsule (3 crew)
+- Heat shield bottom
+- Service module with solar panels
+- RCS for docking
+
+6. LAUNCH ABORT SYSTEM (LAS)
+- Small solid engine tower
+- Detachable after ascent
+
+7. FLIGHT PROFILE
+- Launch → Low Earth Orbit (~80-120 km)
+- Orbit circularization
+- Trans Lunar Injection burn (ICPS)
+- Lunar flyby trajectory
+- Earth re-entry with heat shield
+
+8. NOTES
+- Keep rocket stability high (use symmetry)
+- Add struts between boosters and core
+- Test in sandbox before career mode
